@@ -14,6 +14,7 @@ export default function Register() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isHidden, setIsHidden] = useState(true);
 
   const signUp = async () => {
     //3 sign-ups per hour per device (no uid yet, and keying by email is trivially bypassed)
@@ -57,13 +58,25 @@ export default function Register() {
           <AppText weight="medium" style={styles.fieldLabel}>
             Password
           </AppText>
-          <TextInput
-            placeholder="Password"
-            onChangeText={setPassword}
-            value={password}
-            secureTextEntry
-            style={styles.textInput}
-          ></TextInput>
+          <View style={styles.pwEntryRow}>
+            <TextInput
+              placeholder="Password"
+              onChangeText={setPassword}
+              value={password}
+              secureTextEntry={isHidden}
+              style={[styles.textInput, styles.pwInput]}
+            ></TextInput>
+            <FontAwesome5
+              name="eye"
+              size={18}
+              hitSlop={10}
+              style={styles.peak}
+              color={colors.textMuted}
+              onPress={() => {
+                setIsHidden(!isHidden);
+              }}
+            />
+          </View>
         </View>
 
         <AppButton
@@ -112,6 +125,16 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
     color: colors.textMuted,
   },
+  pwEntryRow: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  peak: {
+    marginHorizontal: spacing.sm,
+    position: "absolute",
+    right: spacing.xs,
+  },
   textInput: {
     borderWidth: 1,
     borderColor: colors.line,
@@ -121,6 +144,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.ink,
     fontFamily: "Pretendard_Regular",
+  },
+  pwInput: {
+    paddingRight: spacing.xl,
+    flex: 1,
   },
   signUpBtn: {
     marginTop: spacing.sm,

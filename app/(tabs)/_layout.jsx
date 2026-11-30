@@ -43,7 +43,7 @@ export default function TabLayout() {
           headerShown: false,
         }}
       />
-      <Tabs.Screen
+      {/*<Tabs.Screen
         name="social"
         options={{
           title: "Social",
@@ -52,7 +52,7 @@ export default function TabLayout() {
           ),
           headerShown: false,
         }}
-      />
+      />*/}
       <Tabs.Screen
         name="profile"
         options={{

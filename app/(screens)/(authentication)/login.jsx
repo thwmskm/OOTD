@@ -1,4 +1,10 @@
-import { StyleSheet, View, TextInput, Pressable } from "react-native";
+import {
+  StyleSheet,
+  View,
+  TextInput,
+  Pressable,
+  AccessibilityInfo,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { signInWithEmailAndPassword } from "firebase/auth";
@@ -8,11 +14,13 @@ import { useState } from "react";
 import AppText from "../../components/AppText";
 import AppButton from "../../components/AppButton";
 import { colors, spacing, radius } from "../../../constants/theme";
+import { FontAwesome5 } from "@expo/vector-icons";
 
 export default function Login() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isHidden, setIsHidden] = useState(true);
 
   const signIn = async () => {
     // 5 attempts per 15 min per email
@@ -57,13 +65,25 @@ export default function Login() {
           <AppText weight="medium" style={styles.fieldLabel}>
             Password
           </AppText>
-          <TextInput
-            placeholder="Password"
-            onChangeText={setPassword}
-            value={password}
-            secureTextEntry
-            style={styles.textInput}
-          />
+          <View style={styles.pwEntryRow}>
+            <TextInput
+              placeholder="Password"
+              onChangeText={setPassword}
+              value={password}
+              secureTextEntry={isHidden}
+              style={[styles.textInput, styles.pwInput]}
+            />
+            <FontAwesome5
+              name="eye"
+              size={18}
+              hitSlop={10}
+              style={styles.peak}
+              color={colors.textMuted}
+              onPress={() => {
+                setIsHidden(!isHidden);
+              }}
+            />
+          </View>
         </View>
 
         <AppButton
@@ -112,6 +132,16 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
     color: colors.textMuted,
   },
+  pwEntryRow: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  peak: {
+    marginHorizontal: spacing.sm,
+    position: "absolute",
+    right: spacing.xs,
+  },
   textInput: {
     borderWidth: 1,
     borderColor: colors.line,
@@ -121,6 +151,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.ink,
     fontFamily: "Pretendard_Regular",
+  },
+  pwInput: {
+    paddingRight: spacing.xl,
+    flex: 1,
   },
   loginBtn: {
     marginTop: spacing.sm,
